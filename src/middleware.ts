@@ -59,8 +59,12 @@ export function middleware(request: NextRequest) {
     }
 
     if (pathname.startsWith("/admin")) {
-      return NextResponse.rewrite(new URL("/_not-found", request.url), {
+      return new NextResponse("404 Not Found", {
         status: 404,
+        headers: {
+          "Content-Type": "text/plain; charset=utf-8",
+          "Cache-Control": "no-store",
+        },
       });
     }
   }
