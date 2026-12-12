@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-bg-primary: #08060d;
+  --color-bg-secondary: #100b19;
+  --color-purple-primary: #7c3aed;
+  --color-purple-electric: #9333ea;
+  --color-purple-lavender: #c4b5fd;
+  --color-purple-pastel: #ddd6fe;
+  --color-text-primary: #f8fafc;
+  --color-text-muted: #a1a1aa;
+
+  --font-sans: var(--font-inter), var(--font-khmer), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display), var(--font-khmer), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono), var(--font-khmer), ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --bg-primary: #08060d;
+  --bg-secondary: #100b19;
+  --accent-primary: #7c3aed;
+  --accent-electric: #9333ea;
+  --accent-lavender: #c4b5fd;
+  --accent-pastel: #ddd6fe;
+  --text-primary: #f8fafc;
+  --text-muted: #a1a1aa;
+  --glass-bg: rgba(16, 11, 25, 0.58);
+  --glass-bg-elevated: rgba(22, 15, 36, 0.72);
+  --glass-border: rgba(196, 181, 253, 0.14);
+  --glass-border-hover: rgba(196, 181, 253, 0.28);
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-primary);
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: clip;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #08060d;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(124, 58, 237, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(147, 51, 234, 0.55);
+}
+
+/* Glassmorphism & Gradient Utilities */
+.glass-surface {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(221, 214, 254, 0.08);
+}
+
+.glass-surface-elevated {
+  background: var(--glass-bg-elevated);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(196, 181, 253, 0.2);
+  box-shadow:
+    0 16px 48px rgba(0, 0, 0, 0.52),
+    inset 0 1px 0 rgba(221, 214, 254, 0.12);
+}
+
+.glass-interactive {
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 260ms ease,
+    box-shadow 260ms ease,
+    background-color 260ms ease;
+}
+
+.glass-interactive:hover {
+  border-color: var(--glass-border-hover);
+  box-shadow:
+    0 14px 40px rgba(0, 0, 0, 0.5),
+    0 0 28px rgba(124, 58, 237, 0.14),
+    inset 0 1px 0 rgba(221, 214, 254, 0.14);
+}
+
+.text-gradient-purple {
+  background: linear-gradient(135deg, #f8fafc 0%, #ddd6fe 45%, #c4b5fd 75%, #9333ea 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-pastel {
+  background: linear-gradient(120deg, #ddd6fe 0%, #c4b5fd 50%, #9333ea 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-purple-pink {
+  background: linear-gradient(90deg, #7c3aed 0%, #9333ea 50%, #db2777 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes slideUpFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(34px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-slide-up-fade {
+  opacity: 0;
+  animation: slideUpFadeIn 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.bg-gradient-purple {
+  background: linear-gradient(135deg, #7c3aed 0%, #9333ea 100%);
+}
+
+.bg-grid-subtle {
+  background-image:
+    linear-gradient(to right, rgba(196, 181, 253, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(196, 181, 253, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(196, 181, 253, 0.05) 25%,
+    rgba(196, 181, 253, 0.12) 50%,
+    rgba(196, 181, 253, 0.05) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .skeleton-shimmer {
+    animation: none;
+  }
+  .animate-slide-up-fade {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    will-change: auto;
+  }
+}
