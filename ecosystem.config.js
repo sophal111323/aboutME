@@ -11,7 +11,7 @@ module.exports = {
       max_memory_restart: "512M",
       env: {
         NODE_ENV: "production",
-        PORT: "3000",
+        PORT: "3010",
         HOSTNAME: "127.0.0.1",
       },
       error_file: "/var/log/pm2/sokphal-error.log",
